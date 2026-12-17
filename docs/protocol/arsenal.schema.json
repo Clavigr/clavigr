@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://clavigr.dev/schemas/arsenal.json",
+  "title": "Clavigr Arsenal Entry",
+  "description": "Verified software entry usable by the agent. / Entrée d'arsenal : logiciel vérifié utilisable par l'agent.",
+  "type": "object",
+  "required": ["id", "name", "version", "binary", "source", "risk", "reversibility", "capabilities", "constraints", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*_v[0-9]+(\\.[0-9]+)*$" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "category": { "type": "string", "enum": ["diagnostic", "network", "exploitation", "persistence", "capture", "exfiltration", "custom", "osint"] },
+    "description": { "type": "string" },
+    "binary": {
+      "type": "object",
+      "required": ["size_mb", "platforms", "sha256", "signature"],
+      "properties": {
+        "size_mb": { "type": "number", "minimum": 0 },
+        "platforms": { "type": "array", "items": { "type": "string", "enum": ["windows_x64", "windows_x86", "linux_x64", "linux_arm64", "macos_x64", "macos_arm64", "android", "ios"] }, "minItems": 1 },
+        "requires_privilege": { "type": "string", "enum": ["none", "user", "administrator", "system", "root"] },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "signature": {
+          "type": "object",
+          "required": ["authority", "valid"],
+          "properties": {
+            "authority": { "type": "string" },
+            "valid": { "type": "boolean" },
+            "fingerprint": { "type": "string" }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["channel"],
+      "properties": {
+        "channel": { "type": "string", "enum": ["platform_arsenal", "client_supplied", "purchase", "craft", "recovered"] },
+        "vendor": { "type": "string" },
+        "obtained_at": { "type": "string", "format": "date-time" },
+        "obtained_by": { "type": "string" },
+        "cost": { "type": "number", "minimum": 0 },
+        "license": { "type": "string" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["level", "detection_likelihood"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "detection_likelihood": { "type": "string", "enum": ["low", "medium", "high"] },
+        "edr_signature_known": { "type": "boolean" },
+        "opsec_impact": { "type": "string" },
+        "requires_gate": { "type": "string" },
+        "recommended_window": { "type": "string", "enum": ["any", "day", "night", "maintenance"] }
+      }
+    },
+    "reversibility": {
+      "type": "object",
+      "required": ["reversible"],
+      "properties": {
+        "reversible": { "type": "boolean" },
+        "cleanup_plan": { "type": "string" },
+        "persistence": { "type": "boolean" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["unlocks_tools"],
+      "properties": {
+        "unlocks_tools": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "unlocks_after_install": { "type": "boolean" },
+        "duration": { "type": "string", "enum": ["session", "persistent", "temporary"] }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["allowed_contracts"],
+      "properties": {
+        "allowed_contracts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "forbidden_contracts": { "type": "array", "items": { "type": "string" } },
+        "min_opsec_level": { "type": "string", "enum": ["low", "medium", "high"] },
+        "max_installs_per_mission": { "type": "integer", "minimum": 1 },
+        "requires_justification": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["verified_hash", "verified_signature"],
+      "properties": {
+        "verified_hash": { "type": "boolean" },
+        "verified_signature": { "type": "boolean" },
+        "sandbox_tested": { "type": "boolean" },
+        "sandbox_report": { "type": "string" },
+        "reviewed_by": { "type": "string" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "added_at": { "type": "string", "format": "date-time" },
+        "added_by": { "type": "string" },
+        "last_used": { "type": "string", "format": "date-time" },
+        "times_used": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}
