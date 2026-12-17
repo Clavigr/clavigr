@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://clavigr.dev/schemas/gate.json",
+  "title": "Clavigr Gate",
+  "description": "Approval contract for a sensitive action. / Contrat d'approbation pour une action sensible.",
+  "type": "object",
+  "required": ["type", "target", "action", "justification", "risk", "reversibility", "alternative", "window", "approver"],
+  "properties": {
+    "type": { "const": "gate_approval" },
+    "gate_level": { "type": "string", "enum": ["notify", "approve", "approve_justify", "approve_critical"] },
+    "target": { "type": "string" },
+    "action": {
+      "type": "string",
+      "enum": ["use_credential", "execute_command", "modify_config", "install_software", "install_persistence", "exfiltrate_data", "screen_capture", "camera_capture", "microphone_capture", "read_sensitive_data", "other"]
+    },
+    "parameters": { "type": "object" },
+    "justification": { "type": "string", "minLength": 10 },
+    "risk": {
+      "type": "object",
+      "required": ["level", "detection_likelihood"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "detection_likelihood": { "type": "string", "enum": ["low", "medium", "high"] },
+        "opsec_impact": { "type": "integer" }
+      }
+    },
+    "reversibility": {
+      "type": "object",
+      "required": ["reversible"],
+      "properties": {
+        "reversible": { "type": "boolean" },
+        "cleanup_plan": { "type": "string" }
+      }
+    },
+    "alternative": { "type": "string" },
+    "window": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["now", "scheduled", "maintenance_window"] },
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" }
+      }
+    },
+    "approver": {
+      "type": "object",
+      "required": ["role"],
+      "properties": {
+        "role": { "type": "string", "enum": ["supervisor", "client", "dual"] },
+        "identity": { "type": "string" }
+      }
+    },
+    "requested_by": { "type": "string" },
+    "deadline": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["pending", "approved", "rejected", "expired"], "default": "pending" }
+  },
+  "additionalProperties": false
+}
