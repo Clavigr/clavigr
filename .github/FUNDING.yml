@@ -1,0 +1,11 @@
+# Clavigr funding configuration
+# Commented out: donations are not open yet.
+# GitHub Sponsors requires legal identity (KYC) to pay out.
+# Public sees only the Clavigr handle.
+
+# github: [clavigr]
+# liberapay: clavigr
+# open_collective: clavigr
+# ko_fi: clavigr
+# patreon: clavigr
+# custom: ["https://clavigr.dev/sponsor"]
