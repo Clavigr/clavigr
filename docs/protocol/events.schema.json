@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://clavigr.dev/schemas/events.json",
+  "title": "Clavigr Event",
+  "description": "Event emitted by the orchestrator to the viewer. / Événement émis par l'orchestrateur vers le visualiseur.",
+  "type": "object",
+  "required": ["type", "timestamp", "target"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "host_discovered", "port_open", "port_filtered", "vuln_found",
+        "exploit_attempt", "exploit_success", "alert_inferred",
+        "gate_pending", "gate_approved", "gate_rejected",
+        "tool_result", "finding", "honeypot_detected",
+        "data_exfil", "darknet_access", "relay_hop",
+        "journal_entry", "software_installed", "software_verified",
+        "screen_capture_started", "screen_capture_stopped",
+        "exfil_started", "exfil_progress", "exfil_finished",
+        "mobile_compromised", "mobile_cleaned"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "target": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0 },
+    "severity": { "type": "string", "enum": ["info", "low", "medium", "high", "critical"], "default": "info" },
+    "worker": { "type": "string" },
+    "evidence": { "type": "string" },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}
