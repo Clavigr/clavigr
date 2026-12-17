@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: Repository structure check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files present
+        run: |
+          set -e
+          for f in README.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md ROADMAP.md CHANGELOG.md NOTICE.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error file=$f::Missing required file"
+              exit 1
+            fi
+          done
+
+      - name: JSON schemas valid
+        run: |
+          set -e
+          for f in docs/protocol/*.schema.json; do
+            python3 -c "import json; json.load(open('$f'))" || {
+              echo "::error file=$f::Invalid JSON"
+              exit 1
+            }
+          done
+
+      - name: Demos present
+        run: |
+          set -e
+          test -f demos/demo_darknet_v2.html
+          test -f demos/README.md
+
+  # To enable when code arrives (Phase 1+):
+  # lint:
+  #   ...
+  # test:
+  #   ...
+  # security:
+  #   ...
