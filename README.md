@@ -210,7 +210,7 @@ AGPL-3.0. See [LICENSE](LICENSE). Compatible with ARTEX (AGPL-3.0).
 ---
 
 ## Contact
-**Clavigr** — [GitHub Issues](../../issues) · [Discord](#) · [GitHub Sponsors](#)
+**Clavigr** — [GitHub Issues](../../issues) · [Discord](https://discord.gg/WC8Er56d) · [GitHub Sponsors](#)
 No direct email contact. Everything goes through public issues or Discord.
 
 ---
