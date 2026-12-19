@@ -202,6 +202,12 @@ Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 [`demos/demo_darknet_v2.html`](demos/demo_darknet_v2.html) — ~9 min 20, 22 visual shots, full attack with darknet, honeypot, Android target, install gate, screen capture, capped exfiltration.
 See [`demos/README.md`](demos/README.md).
 
+<p align="center">
+  <a href="demos/demo_darknet_v2.html">
+    <b>▶ Open the live interactive demo (local HTML — no network calls)</b>
+  </a>
+</p>
+[clavigr_demo_v2_30s.webm](https://github.com/user-attachments/assets/6e7a8121-0f66-4ea2-9daa-d91763a85eac)
 ---
 
 ## License
