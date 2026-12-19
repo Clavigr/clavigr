@@ -1,9 +1,5 @@
 # Clavigr
-<p align="center">
-  <a href="demos/demo_darknet_v2.html">
-    <b>▶ Open the live interactive demo (local HTML — no network calls)</b>
-  </a>
-</p>
+
 > **Clavigr** — from Latin *Claviger*, "key-bearer". The agent carries the keys; the operator approves.
 
 **Clavigr** is an LLM-driven operational cybersecurity platform with a **real-time 3D digital twin** in a modern tactical-game visual style. Targets are real. Tools are real. Impact is real. The 3D is not a game simulation: it is an **operational viewer**.
